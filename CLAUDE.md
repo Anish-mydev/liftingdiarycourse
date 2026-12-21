@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Freshly scaffolded `create-next-app` project (a lifting diary course project). It has no database, API routes, or tests yet. The only source files are `app/layout.tsx`, `app/page.tsx` and `app/globals.css`.
+Freshly scaffolded `create-next-app` project (a lifting diary course project). It has no database, API routes, or tests yet. Source lives in `src/` (`src/app/`, `src/proxy.ts`).
 
 ## Commands
 
@@ -16,6 +16,14 @@ Freshly scaffolded `create-next-app` project (a lifting diary course project). I
 ## Stack and conventions
 
 - Next.js 16 (App Router, `app/` directory), React 19, TypeScript, Tailwind CSS v4 (via `@tailwindcss/turbopack`; styles are in `app/globals.css` with `@import "tailwindcss"` and an `@theme inline` block, not a `tailwind.config`).
-- Path alias: `@/*` maps to the repository root (not `src/`).
+- Path alias: `@/*` maps to `src/`.
 - **This Next.js version has breaking changes from older releases.** `AGENTS.md` requires reading the relevant guide in `node_modules/next/dist/docs/` (`app/`, `pages/`, `architecture/`, etc.) before writing Next.js code, and heeding deprecation notices.
 - `AGENTS.md` also describes a Next.js feedback-reporting pass (`npx --no-install next internal agent-feedback-instructions`). `next dev` regenerates that file, so keep it rather than deleting it.
+
+## Database
+
+- Drizzle ORM (v1 RC) + Neon Postgres via `drizzle-orm/postgres/neon-http`. Client: `src/db/index.ts`; tables: `src/db/schema.ts`; relations (`defineRelations`): `src/db/relations.ts`; seed: `src/db/seed.ts`. Migrations are generated into `drizzle/`.
+- Tables: `muscle_groups` → `exercises` (named catalog; `user_id` NULL = global) ; `workouts` → `workout_exercises` → `sets`. Weights are stored in kg (`sets.weight_kg`); the UI converts to lbs. There are no notes columns.
+- Users live in Clerk; `user_id` columns hold the Clerk user id. **Every query on user data must filter by `user_id`.**
+- "Last time" lookups for progressive overload are in `src/lib/queries/previous-performance.ts`.
+- Scripts: `npm run db:generate`, `db:migrate`, `db:seed`, `db:studio`.
