@@ -2,9 +2,19 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Status
+## IMPORTANT: Read `/docs` before writing code
 
-Freshly scaffolded `create-next-app` project (a lifting diary course project). It has no database, API routes, or tests yet. Source lives in `src/` (`src/app/`, `src/proxy.ts`).
+**ALWAYS read the relevant file(s) in the `/docs` directory BEFORE generating or modifying any code.** This applies to every code change, however small.
+
+1. List `/docs` to see which files exist (do not rely on memory; files get added over time).
+2. Read every file relevant to the task, e.g. `docs/ui.md` for any UI work.
+3. Follow those docs. If they conflict with existing code or general conventions, the docs win; point out the conflict.
+
+This is in addition to the Next.js guides in `node_modules/next/dist/docs/` described below.
+
+-/docs/ui.md
+
+## Status
 
 ## Commands
 

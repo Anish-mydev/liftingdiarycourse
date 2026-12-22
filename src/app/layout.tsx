@@ -7,6 +7,8 @@ import {
 } from "@clerk/nextjs";
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -33,16 +35,30 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
-          <header className="flex justify-end items-center gap-4 p-4">
-            <Suspense>
-              <Show when="signed-out">
-                <SignInButton mode="modal" />
-                <SignUpButton mode="modal" />
-              </Show>
-              <Show when="signed-in">
-                <UserButton />
-              </Show>
-            </Suspense>
+          <header className="flex justify-between items-center gap-4 border-b px-4 py-3">
+            <Button
+              variant="ghost"
+              className="text-base font-semibold"
+              nativeButton={false}
+              render={<Link href="/" />}
+            >
+              Lifting Diary
+            </Button>
+            <div className="flex items-center gap-2">
+              <Suspense>
+                <Show when="signed-out">
+                  <SignInButton mode="modal">
+                    <Button variant="ghost">Sign in</Button>
+                  </SignInButton>
+                  <SignUpButton mode="modal">
+                    <Button>Sign up</Button>
+                  </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                  <UserButton />
+                </Show>
+              </Suspense>
+            </div>
           </header>
           {children}
         </ClerkProvider>
