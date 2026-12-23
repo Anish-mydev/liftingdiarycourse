@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </Suspense>
             </div>
           </header>
-          {children}
+          <Suspense>{children}</Suspense>
         </ClerkProvider>
       </body>
     </html>

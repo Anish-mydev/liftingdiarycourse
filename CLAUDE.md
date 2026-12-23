@@ -12,7 +12,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is in addition to the Next.js guides in `node_modules/next/dist/docs/` described below.
 
+Before implementation reffer:
+
 -/docs/ui.md
+-/docs/data-fetching.md
 
 ## Status
 
@@ -35,5 +38,5 @@ This is in addition to the Next.js guides in `node_modules/next/dist/docs/` desc
 - Drizzle ORM (v1 RC) + Neon Postgres via `drizzle-orm/postgres/neon-http`. Client: `src/db/index.ts`; tables: `src/db/schema.ts`; relations (`defineRelations`): `src/db/relations.ts`; seed: `src/db/seed.ts`. Migrations are generated into `drizzle/`.
 - Tables: `muscle_groups` → `exercises` (named catalog; `user_id` NULL = global) ; `workouts` → `workout_exercises` → `sets`. Weights are stored in kg (`sets.weight_kg`); the UI converts to lbs. There are no notes columns.
 - Users live in Clerk; `user_id` columns hold the Clerk user id. **Every query on user data must filter by `user_id`.**
-- "Last time" lookups for progressive overload are in `src/lib/queries/previous-performance.ts`.
+- "Last time" lookups for progressive overload are in `src/data/previous-performance.ts`.
 - Scripts: `npm run db:generate`, `db:migrate`, `db:seed`, `db:studio`.
